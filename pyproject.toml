@@ -1,0 +1,29 @@
+[project]
+name = "dotfill-wrapper-example"
+version = "0.1.0"
+description = "Public example wrapper package for dotfill"
+readme = "README.md"
+authors = [
+    { name = "omasoud", email = "osama.masoud@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dotfill>=1.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/omasoud/dotfill-wrapper-example"
+Repository = "https://github.com/omasoud/dotfill-wrapper-example"
+Issues = "https://github.com/omasoud/dotfill-wrapper-example/issues"
+
+[project.scripts]
+example-dotfill = "dotfill_wrapper_example:main"
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]

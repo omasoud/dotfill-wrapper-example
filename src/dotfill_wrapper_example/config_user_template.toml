@@ -1,0 +1,82 @@
+# Your personal dotfill-wrapper-example overrides.
+#
+# This file is yours. dotfill-wrapper-example creates it once when it is
+# missing and then never touches it again. The managed baseline lives next to it
+# in config_common.toml and is overwritten when the wrapper updates.
+#
+# Settings here override the baseline. Anything you do not mention keeps its
+# baseline behavior.
+
+# version is required whenever this file is present. Leave it as-is.
+version = 1
+
+
+# ---------------------------------------------------------------------------
+# Override the target .env path
+# ---------------------------------------------------------------------------
+# [target]
+# default_env_path = "C:/work/project/.env"
+
+
+# ---------------------------------------------------------------------------
+# Disable an inherited service
+# ---------------------------------------------------------------------------
+# [services.EXAMPLE_API]
+# enabled = false
+
+
+# ---------------------------------------------------------------------------
+# Add a variable alias
+# ---------------------------------------------------------------------------
+# Map a name you already have in your .env onto a managed token variable.
+#
+# [import_aliases.MY_EXISTING_EXAMPLE_TOKEN]
+# enabled = true
+# target = "EXAMPLE_API_TOKEN"
+
+
+# ---------------------------------------------------------------------------
+# Add variables written to your .env
+# ---------------------------------------------------------------------------
+# Fixed/literal value:
+#
+# [identities.MY_TEAM_ID]
+# enabled = true
+# source = "literal"
+# value = "platform-team"
+#
+# [derived.MY_TEAM]
+# enabled = true
+# from_identity = "MY_TEAM_ID"
+#
+# Value read from an existing environment variable:
+#
+# [identities.MY_REGION_ID]
+# enabled = true
+# source = "env"
+# name = "MY_REGION"
+#
+# [derived.MY_REGION]
+# enabled = true
+# from_identity = "MY_REGION_ID"
+
+
+# ---------------------------------------------------------------------------
+# Add a service of your own
+# ---------------------------------------------------------------------------
+# [services.MY_SERVICE]
+# enabled = true
+# display_name = "My Service"
+# token_var = "MY_SERVICE_API_TOKEN"
+# token_url = "https://my-service.example.com/profile/tokens"
+# test_url = "https://api.example.invalid/my-service/me"
+# icon = "key"
+#
+# [services.MY_SERVICE.auth]
+# kind = "bearer"
+#
+# Basic auth with an identity-derived username:
+#
+# [services.MY_BASIC_SERVICE.auth]
+# kind = "basic"
+# username_identity = "WORK_EMAIL"

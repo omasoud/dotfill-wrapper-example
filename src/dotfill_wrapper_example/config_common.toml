@@ -1,0 +1,49 @@
+# Managed by dotfill-wrapper-example - do not edit.
+# This file is overwritten when dotfill-wrapper-example updates.
+# Put personal overrides in config.toml in this same directory.
+version = 1
+name = "example"
+
+[target]
+default_env_path = "~/.env"
+
+[identities.WORK_EMAIL]
+enabled = true
+source = "env"
+name = "WORK_EMAIL"
+display = "masked"
+compare = "casefold"
+
+[identities.WORK_USER]
+enabled = true
+source = "local_part"
+from = "WORK_EMAIL"
+display = "plain"
+compare = "casefold"
+
+[derived.WORK_EMAIL]
+enabled = true
+from_identity = "WORK_EMAIL"
+display = "masked"
+compare = "casefold"
+
+[derived.WORK_USER]
+enabled = true
+from_identity = "WORK_USER"
+display = "plain"
+compare = "casefold"
+
+[services.EXAMPLE_API]
+enabled = true
+display_name = "Example API"
+token_var = "EXAMPLE_API_TOKEN"
+token_url = "https://example.invalid/account/tokens"
+test_url = "https://api.example.invalid/me"
+icon = "key"
+
+[services.EXAMPLE_API.auth]
+kind = "bearer"
+
+[import_aliases.EXAMPLE_TOKEN]
+enabled = true
+target = "EXAMPLE_API_TOKEN"
